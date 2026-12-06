@@ -75,7 +75,8 @@ def render(p,n):
     d.text((540,105),"E L E P H A N",font=font(30,serif=True),fill=INK,anchor="mt")
     d.line((400,162,680,162),fill=GOLD,width=2)
     d.text((540,1220),f"{p['date'][5:].replace('-','/')}   •   {n}/5",font=font(26),fill=INK,anchor="mt")
-    choice=p["time"]=="12:30"
+    option_lines=p["slides"][1].split("\n")[1:]
+    choice=len(option_lines)==3 and all(line.startswith(f"{label}｜") for label,line in zip("ABC",option_lines))
     if n==1:
         textblock(d,p["slides"][0],540,393,820,410,81,40,True,True)
         d.ellipse((328,690,752,1114),fill="#FFFBF4",outline=GOLD,width=3)
@@ -85,9 +86,7 @@ def render(p,n):
         d.text((540,1155),"小さな占いの時間",font=font(31),fill=INK,anchor="mt")
     elif choice and n==2:
         textblock(d,"直感で選んでね",540,295,820,160,70,45,True,True)
-        options=p["slides"][1].split("\n")[1:]
-        if len(options)!=3:raise ValueError("three options required")
-        for j,opt in enumerate(options):
+        for j,opt in enumerate(option_lines):
             x=255+285*j
             d.rounded_rectangle((x-124,462,x+124,895),radius=34,fill="#FFFCF5",outline=GOLD,width=3)
             symbol(d,x,613,50,j,"#FFFCF5")
